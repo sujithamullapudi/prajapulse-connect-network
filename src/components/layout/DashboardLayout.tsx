@@ -39,6 +39,7 @@ import {
   Briefcase,
   Heart,
   AlertCircle,
+  Layout,
 } from "lucide-react";
 
 // Navigation items based on user role
@@ -59,7 +60,7 @@ const getNavigationItems = (role: string) => {
     ],
     mandal_coordinator: [
       { name: "Mandal Overview", href: "/dashboard/mandal", icon: Building2 },
-      { name: "Village Management", href: "/dashboard/villages", icon: MapPin },
+      { name: "Village Management", href: "/dashboard/villages", icon: Layout },
       { name: "Cadre Management", href: "/dashboard/cadre", icon: Users },
       { name: "Task Management", href: "/dashboard/tasks", icon: ListTodo },
       { name: "Voter Analytics", href: "/dashboard/voters", icon: BarChart3 },
@@ -68,7 +69,7 @@ const getNavigationItems = (role: string) => {
     ],
     village_leader: [
       { name: "Village Overview", href: "/dashboard/village", icon: MapPin },
-      { name: "Ward Management", href: "/dashboard/wards", icon: Map },
+      { name: "Ward Management", href: "/dashboard/wards", icon: Layout },
       { name: "Cadre Management", href: "/dashboard/cadre", icon: Users },
       { name: "Voter Management", href: "/dashboard/voters", icon: User },
       { name: "Issues & Projects", href: "/dashboard/issues", icon: AlertCircle },

@@ -1,3 +1,4 @@
+
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -23,6 +24,8 @@ import VoterManagement from "./pages/dashboard/VoterManagement";
 import IssuesManagement from "./pages/dashboard/IssuesManagement";
 import Communication from "./pages/dashboard/Communication";
 import NRIProjects from "./pages/dashboard/NRIProjects";
+import WardManagement from "./pages/dashboard/WardManagement";
+import VillageManagement from "./pages/dashboard/VillageManagement";
 
 const queryClient = new QueryClient();
 
@@ -64,10 +67,24 @@ const App = () => (
                 </ProtectedRoute>
               } />
               
+              {/* Village Management - Mandal Coordinator only */}
+              <Route path="villages" element={
+                <ProtectedRoute allowedRoles={["mandal_coordinator"]}>
+                  <VillageManagement />
+                </ProtectedRoute>
+              } />
+              
               {/* Village Overview - Village Leader and NRI */}
               <Route path="village" element={
                 <ProtectedRoute allowedRoles={["village_leader", "nri"]}>
                   <VillageOverview />
+                </ProtectedRoute>
+              } />
+              
+              {/* Ward Management - Village Leader only */}
+              <Route path="wards" element={
+                <ProtectedRoute allowedRoles={["village_leader"]}>
+                  <WardManagement />
                 </ProtectedRoute>
               } />
               
