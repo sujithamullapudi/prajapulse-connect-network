@@ -2,13 +2,21 @@
 import { useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { Loader2 } from "lucide-react";
+import { useAuth } from "@/contexts/AuthContext";
 
 const Index = () => {
   const navigate = useNavigate();
+  const { isAuthenticated, isLoading } = useAuth();
 
   useEffect(() => {
-    navigate("/");
-  }, [navigate]);
+    if (!isLoading) {
+      if (isAuthenticated) {
+        navigate("/dashboard");
+      } else {
+        navigate("/");
+      }
+    }
+  }, [navigate, isAuthenticated, isLoading]);
 
   return (
     <div className="min-h-screen flex items-center justify-center">
