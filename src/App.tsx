@@ -24,8 +24,7 @@ import VoterManagement from "./pages/dashboard/VoterManagement";
 import IssuesManagement from "./pages/dashboard/IssuesManagement";
 import Communication from "./pages/dashboard/Communication";
 import NRIProjects from "./pages/dashboard/NRIProjects";
-import WardManagement from "./pages/dashboard/WardManagement";
-import VillageManagement from "./pages/dashboard/VillageManagement";
+import NRIDetails from "./pages/dashboard/NRIDetails";
 
 const queryClient = new QueryClient();
 
@@ -67,24 +66,10 @@ const App = () => (
                 </ProtectedRoute>
               } />
               
-              {/* Village Management - Mandal Coordinator only */}
-              <Route path="villages" element={
-                <ProtectedRoute allowedRoles={["mandal_coordinator"]}>
-                  <VillageManagement />
-                </ProtectedRoute>
-              } />
-              
               {/* Village Overview - Village Leader and NRI */}
               <Route path="village" element={
                 <ProtectedRoute allowedRoles={["village_leader", "nri"]}>
                   <VillageOverview />
-                </ProtectedRoute>
-              } />
-              
-              {/* Ward Management - Village Leader only */}
-              <Route path="wards" element={
-                <ProtectedRoute allowedRoles={["village_leader"]}>
-                  <WardManagement />
                 </ProtectedRoute>
               } />
               
@@ -132,7 +117,7 @@ const App = () => (
               
               {/* NRI Projects - MLA, Village Leader, NRI */}
               <Route path="nri-projects" element={
-                <ProtectedRoute allowedRoles={["mla", "village_leader", "nri"]}>
+                <ProtectedRoute allowedRoles={["mla", "village_leader", "nri", "mandal_coordinator"]}>
                   <NRIProjects />
                 </ProtectedRoute>
               } />
@@ -148,6 +133,13 @@ const App = () => (
               <Route path="projects" element={
                 <ProtectedRoute allowedRoles={["ward_member", "nri"]}>
                   <NRIProjects />
+                </ProtectedRoute>
+              } />
+
+              {/* NRI Details - All roles can view NRI details */}
+              <Route path="nri/:id" element={
+                <ProtectedRoute>
+                  <NRIDetails />
                 </ProtectedRoute>
               } />
               

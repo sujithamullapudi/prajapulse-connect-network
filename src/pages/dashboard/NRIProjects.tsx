@@ -1,6 +1,7 @@
 
 import { useState, useEffect } from "react";
 import { useAuth } from "@/contexts/AuthContext";
+import { Link, useNavigate } from "react-router-dom";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription, CardFooter } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Input } from "@/components/ui/input";
@@ -16,21 +17,107 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { Search, Filter, MoreVertical, PlusCircle, GlobeIcon, Building, BookOpen, Droplet, Heart } from "lucide-react";
+import { 
+  Search, 
+  Filter, 
+  MoreVertical, 
+  PlusCircle, 
+  GlobeIcon, 
+  Building, 
+  BookOpen, 
+  Droplet, 
+  Heart, 
+  User,
+  MapPin 
+} from "lucide-react";
+
+// Mock NRI data
+const mockNRIs = [
+  {
+    id: "1",
+    name: "Vikram Reddy",
+    country: "United States",
+    village: "Katheru",
+    ward: "Ward 2",
+    totalContributions: 325000,
+    projectsSupported: 3
+  },
+  {
+    id: "2",
+    name: "Priya Sharma",
+    country: "United Kingdom",
+    village: "Vemagiri",
+    ward: "Ward 1",
+    totalContributions: 450000,
+    projectsSupported: 2
+  },
+  {
+    id: "3",
+    name: "Rahul Kapoor",
+    country: "Australia",
+    village: "Konthamuru",
+    ward: "Ward 3",
+    totalContributions: 600000,
+    projectsSupported: 2
+  },
+  {
+    id: "4",
+    name: "Anjali Patel",
+    country: "Canada",
+    village: "Katheru",
+    ward: "Ward 4",
+    totalContributions: 200000,
+    projectsSupported: 1
+  },
+  {
+    id: "5",
+    name: "Suresh Kumar",
+    country: "Singapore",
+    village: "Vemagiri",
+    ward: "Ward 2",
+    totalContributions: 375000,
+    projectsSupported: 2
+  }
+];
 
 const NRIProjects = () => {
   const { user } = useAuth();
+  const navigate = useNavigate();
   const [isLoading, setIsLoading] = useState(true);
   const [searchQuery, setSearchQuery] = useState("");
+  const [nris, setNRIs] = useState<any[]>([]);
+  const [selectedVillage, setSelectedVillage] = useState<string>("all");
 
   useEffect(() => {
     // Simulate data loading
     const timer = setTimeout(() => {
+      setNRIs(mockNRIs);
       setIsLoading(false);
     }, 1200);
     
     return () => clearTimeout(timer);
   }, []);
+
+  // Filter NRIs based on village if user is village leader or ward member
+  const filteredNRIs = nris.filter(nri => {
+    if (user?.role === "village_leader" && user.village && nri.village !== user.village) {
+      return false;
+    }
+    if (user?.role === "ward_member" && user.ward && nri.ward !== user.ward) {
+      return false;
+    }
+    if (selectedVillage !== "all" && nri.village !== selectedVillage) {
+      return false;
+    }
+    return true;
+  });
+
+  const viewNRIDetails = (id: string) => {
+    navigate(`/dashboard/nri/${id}`);
+  };
+
+  // Get unique villages for filter
+  const villages = [...new Set(nris.map(nri => nri.village))];
 
   return (
     <div className="space-y-6">
@@ -45,6 +132,94 @@ const NRIProjects = () => {
           </Button>
         )}
       </div>
+
+      {/* NRI List Section - Visible for MLA, Mandal Coordinator, Village Leader, Ward Member */}
+      {user?.role !== "nri" && (
+        <Card className="mb-6">
+          <CardHeader>
+            <div className="flex items-center justify-between">
+              <CardTitle>NRI Contributors</CardTitle>
+              <div className="flex gap-2">
+                <div className="relative">
+                  <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
+                  <Input
+                    type="search"
+                    placeholder="Search NRIs..."
+                    className="pl-8 w-[250px]"
+                    value={searchQuery}
+                    onChange={(e) => setSearchQuery(e.target.value)}
+                  />
+                </div>
+                <DropdownMenu>
+                  <DropdownMenuTrigger asChild>
+                    <Button variant="outline" size="icon">
+                      <Filter className="h-4 w-4" />
+                    </Button>
+                  </DropdownMenuTrigger>
+                  <DropdownMenuContent align="end">
+                    <DropdownMenuLabel>Filter by Village</DropdownMenuLabel>
+                    <DropdownMenuSeparator />
+                    <DropdownMenuItem onClick={() => setSelectedVillage("all")}>
+                      All Villages
+                    </DropdownMenuItem>
+                    {villages.map(village => (
+                      <DropdownMenuItem key={village} onClick={() => setSelectedVillage(village)}>
+                        {village} Village
+                      </DropdownMenuItem>
+                    ))}
+                  </DropdownMenuContent>
+                </DropdownMenu>
+              </div>
+            </div>
+          </CardHeader>
+          <CardContent>
+            {isLoading ? (
+              <div className="space-y-2">
+                {Array(5).fill(null).map((_, i) => (
+                  <Skeleton key={i} className="h-16 w-full" />
+                ))}
+              </div>
+            ) : (
+              <div className="rounded-md border">
+                <table className="w-full text-sm">
+                  <thead>
+                    <tr className="border-b bg-muted/50">
+                      <th className="px-4 py-3 text-left font-medium">Name</th>
+                      <th className="px-4 py-3 text-left font-medium">Country</th>
+                      <th className="px-4 py-3 text-left font-medium">Village</th>
+                      <th className="px-4 py-3 text-left font-medium">Ward</th>
+                      <th className="px-4 py-3 text-left font-medium">Contributions</th>
+                      <th className="px-4 py-3 text-left font-medium">Projects</th>
+                      <th className="px-4 py-3 text-center font-medium">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {filteredNRIs.map((nri) => (
+                      <tr key={nri.id} className="border-b">
+                        <td className="px-4 py-3 font-medium">{nri.name}</td>
+                        <td className="px-4 py-3">{nri.country}</td>
+                        <td className="px-4 py-3">{nri.village}</td>
+                        <td className="px-4 py-3">{nri.ward}</td>
+                        <td className="px-4 py-3">₹{(nri.totalContributions / 100000).toFixed(2)} Lakhs</td>
+                        <td className="px-4 py-3">{nri.projectsSupported}</td>
+                        <td className="px-4 py-3 text-center">
+                          <Button 
+                            variant="ghost" 
+                            className="text-brand-600 hover:text-brand-700 hover:bg-brand-50"
+                            onClick={() => viewNRIDetails(nri.id)}
+                          >
+                            View Details
+                          </Button>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )}
+          </CardContent>
+        </Card>
+      )}
 
       <div className="flex items-center justify-between">
         <Tabs defaultValue="all" className="w-full">

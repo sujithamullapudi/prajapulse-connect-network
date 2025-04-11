@@ -1,4 +1,3 @@
-
 import { useState, useEffect } from "react";
 import { Outlet, Link, useLocation, useNavigate } from "react-router-dom";
 import { useAuth } from "@/contexts/AuthContext";
@@ -60,16 +59,15 @@ const getNavigationItems = (role: string) => {
     ],
     mandal_coordinator: [
       { name: "Mandal Overview", href: "/dashboard/mandal", icon: Building2 },
-      { name: "Village Management", href: "/dashboard/villages", icon: Layout },
       { name: "Cadre Management", href: "/dashboard/cadre", icon: Users },
       { name: "Task Management", href: "/dashboard/tasks", icon: ListTodo },
       { name: "Voter Analytics", href: "/dashboard/voters", icon: BarChart3 },
       { name: "Communication", href: "/dashboard/communication", icon: Megaphone },
+      { name: "NRI Projects", href: "/dashboard/nri-projects", icon: Briefcase },
       { name: "Issue Tracking", href: "/dashboard/issues", icon: AlertCircle },
     ],
     village_leader: [
       { name: "Village Overview", href: "/dashboard/village", icon: MapPin },
-      { name: "Ward Management", href: "/dashboard/wards", icon: Layout },
       { name: "Cadre Management", href: "/dashboard/cadre", icon: Users },
       { name: "Voter Management", href: "/dashboard/voters", icon: User },
       { name: "Issues & Projects", href: "/dashboard/issues", icon: AlertCircle },
