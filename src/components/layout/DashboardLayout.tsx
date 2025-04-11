@@ -1,3 +1,4 @@
+
 import { useState, useEffect } from "react";
 import { Outlet, Link, useLocation, useNavigate } from "react-router-dom";
 import { useAuth } from "@/contexts/AuthContext";
@@ -41,7 +42,7 @@ import {
   Layout,
 } from "lucide-react";
 
-// Navigation items based on user role
+// Navigation items based on user role - updated according to specifications
 const getNavigationItems = (role: string) => {
   const commonItems = [
     { name: "Dashboard", href: "/dashboard", icon: HomeIcon }

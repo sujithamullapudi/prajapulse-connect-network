@@ -69,7 +69,10 @@ const mockAssignees = [
   { id: "a4", name: "Anita Reddy", role: "Village Leader", location: "Katheru" },
   { id: "a5", name: "Kiran Kumar", role: "Ward Member", location: "Ward 3, Katheru" },
   { id: "a6", name: "Sanjay Gupta", role: "Mandal Coordinator", location: "Korukonda" },
-  { id: "a7", name: "Priya Sharma", role: "Village Leader", location: "Dowleswaram" }
+  { id: "a7", name: "Priya Sharma", role: "Village Leader", location: "Dowleswaram" },
+  { id: "a8", name: "Rajesh Patel", role: "Cadre Member", location: "Ward 1, Katheru" },
+  { id: "a9", name: "Vijay Singh", role: "Cadre Member", location: "Ward 2, Vemagiri" },
+  { id: "a10", name: "Sunita Sharma", role: "Cadre Member", location: "Ward 3, Dowleswaram" }
 ];
 
 const mockTasks = [
@@ -127,6 +130,28 @@ const mockTasks = [
     location: "Ward 3, Katheru",
     dueDate: "2025-04-14",
     status: "Overdue"
+  },
+  {
+    id: "t6",
+    title: "Distribute voter slips",
+    description: "Distribute voter information slips to all households in assigned ward.",
+    assignee: "Rajesh Patel",
+    assigneeId: "a8",
+    role: "Cadre Member",
+    location: "Ward 1, Katheru",
+    dueDate: "2025-04-16",
+    status: "Not Started"
+  },
+  {
+    id: "t7",
+    title: "Conduct door-to-door campaign",
+    description: "Visit all houses in the ward to promote party candidate and policies.",
+    assignee: "Vijay Singh",
+    assigneeId: "a9",
+    role: "Cadre Member",
+    location: "Ward 2, Vemagiri",
+    dueDate: "2025-04-13",
+    status: "In Progress"
   }
 ];
 
@@ -137,6 +162,7 @@ const TaskManagement = () => {
   const [searchQuery, setSearchQuery] = useState("");
   const [tasks, setTasks] = useState<any[]>([]);
   const [dialogOpen, setDialogOpen] = useState(false);
+  const [selectedRoleFilter, setSelectedRoleFilter] = useState<string>("");
   
   // New task form state
   const [newTask, setNewTask] = useState({
@@ -163,6 +189,37 @@ const TaskManagement = () => {
     return () => clearTimeout(timer);
   }, []);
 
+  // Filter tasks based on user role and location
+  const getFilteredTasks = () => {
+    let filtered = [...tasks];
+    
+    // Filter by search query
+    if (searchQuery) {
+      const query = searchQuery.toLowerCase();
+      filtered = filtered.filter(task => 
+        task.title.toLowerCase().includes(query) ||
+        task.description.toLowerCase().includes(query) ||
+        task.assignee.toLowerCase().includes(query) ||
+        task.location.toLowerCase().includes(query)
+      );
+    }
+    
+    // Filter by role if selected
+    if (selectedRoleFilter) {
+      filtered = filtered.filter(task => task.role === selectedRoleFilter);
+    }
+    
+    // For ward members, only show tasks in their ward or assigned to them
+    if (user?.role === "ward_member" && user.ward) {
+      filtered = filtered.filter(task => 
+        task.location.includes(user.ward) || 
+        task.assignee === user.name
+      );
+    }
+    
+    return filtered;
+  };
+
   // Handle location change to filter assignees
   const handleLocationChange = (value: string) => {
     setSelectedLocation(value);
@@ -173,12 +230,22 @@ const TaskManagement = () => {
       // Filter assignees based on selected location (village/mandal)
       const selectedVillage = mockVillages.find(v => v.id === value);
       if (selectedVillage) {
-        setFilteredAssignees(
-          mockAssignees.filter(a => 
-            a.location.includes(selectedVillage.name) || 
-            a.location.includes(selectedVillage.mandal)
-          )
-        );
+        // For ward members, only show cadre members in their ward
+        if (user?.role === "ward_member") {
+          setFilteredAssignees(
+            mockAssignees.filter(a => 
+              a.role === "Cadre Member" && 
+              a.location.includes(user.ward || "")
+            )
+          );
+        } else {
+          setFilteredAssignees(
+            mockAssignees.filter(a => 
+              a.location.includes(selectedVillage.name) || 
+              a.location.includes(selectedVillage.mandal)
+            )
+          );
+        }
       }
     }
     
@@ -370,9 +437,32 @@ const TaskManagement = () => {
                   onChange={(e) => setSearchQuery(e.target.value)}
                 />
               </div>
-              <Button variant="outline" size="icon">
-                <Filter className="h-4 w-4" />
-              </Button>
+              <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                  <Button variant="outline" size="icon">
+                    <Filter className="h-4 w-4" />
+                  </Button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent align="end">
+                  <DropdownMenuLabel>Filter by Role</DropdownMenuLabel>
+                  <DropdownMenuSeparator />
+                  <DropdownMenuItem onClick={() => setSelectedRoleFilter("")}>
+                    All Roles
+                  </DropdownMenuItem>
+                  <DropdownMenuItem onClick={() => setSelectedRoleFilter("Mandal Coordinator")}>
+                    Mandal Coordinators
+                  </DropdownMenuItem>
+                  <DropdownMenuItem onClick={() => setSelectedRoleFilter("Village Leader")}>
+                    Village Leaders
+                  </DropdownMenuItem>
+                  <DropdownMenuItem onClick={() => setSelectedRoleFilter("Ward Member")}>
+                    Ward Members
+                  </DropdownMenuItem>
+                  <DropdownMenuItem onClick={() => setSelectedRoleFilter("Cadre Member")}>
+                    Cadre Members
+                  </DropdownMenuItem>
+                </DropdownMenuContent>
+              </DropdownMenu>
             </div>
           </div>
         </CardHeader>
@@ -408,7 +498,7 @@ const TaskManagement = () => {
                       </TableRow>
                     </TableHeader>
                     <TableBody>
-                      {tasks.map((task) => (
+                      {getFilteredTasks().map((task) => (
                         <TableRow key={task.id}>
                           <TableCell className="font-medium">
                             <div>{task.title}</div>

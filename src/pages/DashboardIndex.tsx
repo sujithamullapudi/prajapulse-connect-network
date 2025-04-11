@@ -1,5 +1,6 @@
 
 import { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { useAuth } from "@/contexts/AuthContext";
 import { Card } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -70,6 +71,7 @@ const getMockActivities = () => {
 
 const DashboardIndex = () => {
   const { user } = useAuth();
+  const navigate = useNavigate();
   const [isLoading, setIsLoading] = useState(true);
   const [activities, setActivities] = useState<any[]>([]);
 
@@ -82,6 +84,15 @@ const DashboardIndex = () => {
 
     return () => clearTimeout(loadData);
   }, []);
+
+  // Redirect based on role - let's ensure users are directed to their role-specific pages
+  useEffect(() => {
+    if (!isLoading && user) {
+      // We could add automatic redirects here if needed
+      // For example:
+      // if (user.role === "mla") navigate("/dashboard/constituency");
+    }
+  }, [isLoading, user, navigate]);
 
   const renderRoleDashboard = () => {
     if (!user) return null;
