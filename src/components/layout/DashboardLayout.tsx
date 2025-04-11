@@ -1,4 +1,3 @@
-
 import { useState, useEffect } from "react";
 import { Outlet, Link, useLocation, useNavigate } from "react-router-dom";
 import { useAuth } from "@/contexts/AuthContext";
@@ -42,7 +41,6 @@ import {
   Layout,
 } from "lucide-react";
 
-// Navigation items based on user role - updated according to specifications
 const getNavigationItems = (role: string) => {
   const commonItems = [
     { name: "Dashboard", href: "/dashboard", icon: HomeIcon }
@@ -85,7 +83,6 @@ const getNavigationItems = (role: string) => {
     nri: [
       { name: "My Contributions", href: "/dashboard/contributions", icon: Heart },
       { name: "Available Projects", href: "/dashboard/projects", icon: Briefcase },
-      { name: "Village Engagement", href: "/dashboard/village", icon: MapPin },
       { name: "Communication", href: "/dashboard/communication", icon: MessageSquare },
     ],
   };
@@ -148,7 +145,6 @@ const DashboardLayout = () => {
 
   return (
     <div className="flex h-screen overflow-hidden bg-background">
-      {/* Mobile Navigation */}
       <Sheet open={isMobileOpen} onOpenChange={setIsMobileOpen}>
         <SheetTrigger asChild className="lg:hidden">
           <Button 
@@ -222,7 +218,6 @@ const DashboardLayout = () => {
         </SheetContent>
       </Sheet>
 
-      {/* Desktop Sidebar */}
       <div className="hidden lg:flex lg:w-72 lg:flex-col lg:border-r">
         <div className="flex flex-col h-full">
           <div className="p-6">
@@ -298,11 +293,9 @@ const DashboardLayout = () => {
         </div>
       </div>
 
-      {/* Content Area */}
       <div className="flex flex-1 flex-col overflow-hidden">
-        {/* Top Navbar */}
         <header className="bg-background border-b h-16 flex items-center px-4 sm:px-6 lg:pr-6">
-          <div className="lg:hidden w-8" /> {/* Spacer for mobile menu button */}
+          <div className="lg:hidden w-8" />
           <div className="ml-2 flex-1">
             <h1 className="text-xl font-semibold">
               {navItems.find((item) => item.href === location.pathname)?.name || "Dashboard"}
@@ -341,7 +334,6 @@ const DashboardLayout = () => {
           </div>
         </header>
 
-        {/* Main Content Area */}
         <main className="flex-1 overflow-auto bg-muted/20">
           <div className="container py-6">
             <Outlet />

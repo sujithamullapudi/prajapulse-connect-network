@@ -66,9 +66,9 @@ const App = () => (
                 </ProtectedRoute>
               } />
               
-              {/* Village Overview - Village Leader and NRI */}
+              {/* Village Overview - Village Leader only */}
               <Route path="village" element={
-                <ProtectedRoute allowedRoles={["village_leader", "nri"]}>
+                <ProtectedRoute allowedRoles={["village_leader"]}>
                   <VillageOverview />
                 </ProtectedRoute>
               } />
@@ -89,7 +89,7 @@ const App = () => (
               
               {/* Task Management */}
               <Route path="tasks" element={
-                <ProtectedRoute>
+                <ProtectedRoute allowedRoles={["mla", "mandal_coordinator", "ward_member"]}>
                   <TaskManagement />
                 </ProtectedRoute>
               } />
@@ -103,21 +103,21 @@ const App = () => (
               
               {/* Issues Management */}
               <Route path="issues" element={
-                <ProtectedRoute>
+                <ProtectedRoute allowedRoles={["mla", "mandal_coordinator", "village_leader", "ward_member"]}>
                   <IssuesManagement />
                 </ProtectedRoute>
               } />
               
               {/* Communication */}
               <Route path="communication" element={
-                <ProtectedRoute>
+                <ProtectedRoute allowedRoles={["mla", "mandal_coordinator", "village_leader", "nri"]}>
                   <Communication />
                 </ProtectedRoute>
               } />
               
-              {/* NRI Projects - MLA, Village Leader, NRI */}
+              {/* NRI Projects - MLA, Village Leader, Mandal Coordinator */}
               <Route path="nri-projects" element={
-                <ProtectedRoute allowedRoles={["mla", "village_leader", "nri", "mandal_coordinator"]}>
+                <ProtectedRoute allowedRoles={["mla", "village_leader", "mandal_coordinator"]}>
                   <NRIProjects />
                 </ProtectedRoute>
               } />
