@@ -1,4 +1,3 @@
-
 import { useState, useEffect } from "react";
 import { useAuth } from "@/contexts/AuthContext";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -206,6 +205,18 @@ const mockCadreMembers = {
   ]
 };
 
+// Define the type for cadre members
+type CadreMembersType = {
+  [key: string]: Array<{
+    id: string;
+    name: string;
+    phone: string;
+    role: string;
+    booth: string;
+    status: string;
+  }>;
+};
+
 const CadreManagement = () => {
   const { user } = useAuth();
   const navigate = useNavigate();
@@ -214,7 +225,7 @@ const CadreManagement = () => {
   const [expandedVillage, setExpandedVillage] = useState<string | null>(null);
   const [expandedWard, setExpandedWard] = useState<string | null>(null);
   const [villages, setVillages] = useState<any[]>([]);
-  const [cadreMembers, setCadreMembers] = useState<any[]>([]);
+  const [cadreMembers, setCadreMembers] = useState<CadreMembersType>({});
 
   useEffect(() => {
     // Simulate data loading
