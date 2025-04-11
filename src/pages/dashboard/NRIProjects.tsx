@@ -9,6 +9,22 @@ import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
+import { Separator } from "@/components/ui/separator";
+import { 
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle
+} from "@/components/ui/dialog";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue
+} from "@/components/ui/select";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -32,6 +48,15 @@ import {
   Info
 } from "lucide-react";
 import { useToast } from "@/components/ui/use-toast";
+
+// Mock villages data
+const mockVillages = [
+  { id: "v1", name: "Katheru", mandal: "Rajahmundry Rural" },
+  { id: "v2", name: "Vemagiri", mandal: "Rajahmundry Rural" },
+  { id: "v3", name: "Konthamuru", mandal: "Rajahmundry Rural" },
+  { id: "v4", name: "Burugupudi", mandal: "Kadiyam" },
+  { id: "v5", name: "Gokavaram", mandal: "Gokavaram" }
+];
 
 // Enhanced mock NRI data
 const mockNRIs = [
